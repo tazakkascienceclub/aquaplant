@@ -1,5 +1,5 @@
 /* Testimonial page: visitors send a written testimonial to Supabase (table aquaplant_testimoni).
-   New entries are saved with status 'menunggu' and only appear after an admin approves them. */
+   New entries are automatically saved as 'disetujui' (Supabase trigger), so they appear right away. */
 (function () {
   var MIN_TXT = 20, MAX_TXT = 600, TABLE = 'aquaplant_testimoni';
   var LOCALE = { id: 'id-ID', en: 'en-GB', ar: 'ar-u-nu-latn' };
@@ -101,6 +101,7 @@
       if (!st.alive) return;
       e.form.reset(); e.count.textContent = '0 / ' + MAX_TXT;
       e.state.textContent = U('tt.sent'); e.state.hidden = false;
+      load();
     }).catch(function (er) {
       if (!st.alive) return;
       setErr(er && er.message && /Terlalu banyak/.test(er.message) ? U('tt.e.rate') : U('tt.e.save'));

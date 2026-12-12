@@ -75,7 +75,7 @@ ui: {
   'ph.mark': 'Teks pengganti',
   'nav.testimonial': 'Testimoni',
   'tt.title': 'Testimoni',
-  'tt.sub': 'Bagikan kesan atau masukan Anda tentang AquaPlant. Testimoni tampil setelah diperiksa tim kami.',
+  'tt.sub': 'Bagikan kesan atau masukan Anda tentang AquaPlant. Testimoni Anda langsung tampil setelah dikirim.',
   'tt.form.title': 'Bagikan testimoni Anda',
   'tt.tab.text': 'Tulis teks',
   'tt.tab.video': 'Kirim video',
@@ -95,7 +95,7 @@ ui: {
   'tt.v.remove': 'Buang',
   'tt.send': 'Kirim testimoni',
   'tt.sending': 'Mengirim…',
-  'tt.sent': 'Terima kasih! Testimoni Anda sudah diterima dan akan tampil setelah disetujui.',
+  'tt.sent': 'Terima kasih! Testimoni Anda sudah terkirim dan langsung tampil.',
   'tt.replace': 'Anda sudah pernah mengirim testimoni. Mengirim lagi akan menggantinya.',
   'tt.delete': 'Hapus',
   'tt.delete.sure': 'Yakin hapus?',
@@ -126,7 +126,7 @@ ui: {
   'tt.you': 'Anda',
   'tt.kind.text': 'Teks',
   'tt.kind.video': 'Video',
-  'tt.privacy': 'Nama, peran, dan pesan tampil untuk umum setelah disetujui. Jangan menulis data pribadi.'
+  'tt.privacy': 'Nama, peran, dan pesan langsung tampil untuk umum. Jangan menulis data pribadi.'
 },
 art: {
   title: 'AquaPlant: Pengembangan Sistem Akuaponik Cerdas IoT Berbiofilter untuk Pemantauan Kualitas Air Otomatis dan Produksi Ikan Mas dan Selada yang Berkelanjutan',

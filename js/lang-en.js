@@ -75,7 +75,7 @@ ui: {
   'ph.mark': 'Placeholder text',
   'nav.testimonial': 'Testimonials',
   'tt.title': 'Testimonials',
-  'tt.sub': 'Share your impression or feedback about AquaPlant. Testimonials appear after our team reviews them.',
+  'tt.sub': 'Share your impression or feedback about AquaPlant. Your testimonial appears right after you send it.',
   'tt.form.title': 'Share your testimonial',
   'tt.tab.text': 'Write text',
   'tt.tab.video': 'Send video',
@@ -95,7 +95,7 @@ ui: {
   'tt.v.remove': 'Remove',
   'tt.send': 'Submit testimonial',
   'tt.sending': 'Sending…',
-  'tt.sent': 'Thank you! Your testimonial was received and will appear once approved.',
+  'tt.sent': 'Thank you! Your testimonial was sent and is shown right away.',
   'tt.replace': 'You have already sent a testimonial. Sending again will replace it.',
   'tt.delete': 'Delete',
   'tt.delete.sure': 'Really delete?',
@@ -126,7 +126,7 @@ ui: {
   'tt.you': 'You',
   'tt.kind.text': 'Text',
   'tt.kind.video': 'Video',
-  'tt.privacy': 'Your name, role and message become public once approved. Do not include personal data.'
+  'tt.privacy': 'Your name, role and message are shown publicly right away. Do not include personal data.'
 },
 art: {
   title: 'AquaPlant: Development of a Biofilter-Integrated Smart IoT Aquaponics System for Automated Water Quality Monitoring and Sustainable Common Carp and Lettuce Production',
