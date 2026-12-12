@@ -1,0 +1,87 @@
+:root{
+  --font-lat:'Inter','Sora',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-head:'Sora','Inter',system-ui,sans-serif;
+  --font-ar:'Cairo','Noto Naskh Arabic','Segoe UI',Tahoma,sans-serif;
+  --r:16px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+html[data-theme="dark"]{
+  --bg:#071a33; --bg2:#0b2447; --card:rgba(255,255,255,.055); --card-s:#0d2a52;
+  --text:#eaf4ff; --muted:#9fb7d3; --main:#4cc9f0; --main-ink:#04213f; --acc:#86efac; --acc-ink:#06301a;
+  --line:rgba(255,255,255,.13); --glow:rgba(76,201,240,.35); --shadow:0 18px 50px rgba(0,0,0,.35);
+  --stage:#0a2142;
+}
+html[data-theme="light"]{
+  --bg:#f7fbff; --bg2:#e6f1fb; --card:#ffffff; --card-s:#ffffff;
+  --text:#0b2447; --muted:#4b6784; --main:#0b7fc0; --main-ink:#ffffff; --acc:#168a45; --acc-ink:#ffffff;
+  --line:rgba(11,36,71,.14); --glow:rgba(11,127,192,.25); --shadow:0 14px 40px rgba(11,36,71,.12);
+  --stage:#dcebf8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-lat);line-height:1.65;font-size:16px;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+html[lang="ar"] body{font-family:var(--font-ar);line-height:1.9}
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.2;margin:0 0 .5em;letter-spacing:-.01em}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] h4{font-family:var(--font-ar);letter-spacing:0}
+p{margin:0 0 1em}
+a{color:var(--main)}
+img,svg,canvas,video{max-width:100%}
+bdi.ltr,.ltr{unicode-bidi:isolate;direction:ltr}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;background:var(--main);color:var(--main-ink);padding:8px 14px;border-radius:8px;z-index:200}
+.skip:focus{top:8px}
+:focus-visible{outline:2px solid var(--main);outline-offset:2px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,36px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--text);font-family:var(--font-head);font-weight:700;font-size:1.15rem}
+.nav{display:flex;gap:2px;margin-inline-start:auto;flex-wrap:nowrap}
+.nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:500;font-size:.92rem;white-space:nowrap;transition:.2s}
+.nav a:hover{color:var(--text);background:var(--card)}
+.nav a[aria-current="page"]{color:var(--main-ink);background:var(--main)}
+.tools{display:flex;align-items:center;gap:8px}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.lang button{border:0;background:transparent;color:var(--muted);padding:6px 10px;font:600 .8rem var(--font-lat);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink)}
+.icon-btn{border:1px solid var(--line);background:var(--card);color:var(--text);width:38px;height:36px;border-radius:10px;cursor:pointer;display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--main)}
+html[data-theme="dark"] .sun{display:block} html[data-theme="dark"] .moon{display:none}
+html[data-theme="light"] .sun{display:none} html[data-theme="light"] .moon{display:block}
+.menu-btn{display:none}
+@media (max-width:980px){
+  .menu-btn{display:grid}
+  .nav{position:fixed;inset-inline:0;top:58px;flex-direction:column;background:var(--bg2);padding:10px;border-bottom:1px solid var(--line);transform:translateY(-120%);opacity:0;pointer-events:none;transition:.25s var(--ease);margin:0}
+  .nav.open{transform:none;opacity:1;pointer-events:auto}
+  .nav a{padding:12px 14px}
+  .tools{margin-inline-start:auto}
+}
+main{flex:1;outline:0}
+.wrap{width:min(1180px,100% - clamp(28px,6vw,72px));margin-inline:auto}
+.section{padding:clamp(40px,7vw,84px) 0}
+.eyebrow{display:inline-block;font:600 .78rem var(--font-lat);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+html[lang="ar"] .eyebrow{letter-spacing:0;font-family:var(--font-ar);font-size:.9rem}
+.h-page{font-size:clamp(1.8rem,4.2vw,2.8rem);font-weight:700}
+.lead{color:var(--muted);font-size:1.06rem;max-width:68ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,2.5vw,26px)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;border-radius:12px;padding:11px 20px;font:600 .95rem var(--font-lat);cursor:pointer;text-decoration:none;transition:.2s var(--ease)}
+html[lang="ar"] .btn{font-family:var(--font-ar)}
+.btn.primary{background:var(--main);color:var(--main-ink);box-shadow:0 8px 24px var(--glow)}
+.btn.primary:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--main);color:var(--main)}
+.foot{padding:22px;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;border:1px dashed var(--acc);color:var(--acc);font-size:.75rem;font-weight:600}
+
+/* reveal: stays visible if JS fails */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal[data-d="1"]{transition-delay:.08s}.js .reveal[data-d="2"]{transition-delay:.16s}.js .reveal[data-d="3"]{transition-delay:.24s}.js .reveal[data-d="4"]{transition-delay:.32s}.js .reveal[data-d="5"]{transition-delay:.4s}
+
+/* tooltip */
+.tip{position:fixed;z-index:300;pointer-events:none;background:var(--card-s);color:var(--text);border:1px solid var(--main);border-radius:10px;padding:8px 12px;font-size:.82rem;box-shadow:var(--shadow);max-width:260px;line-height:1.45}
+.tip[hidden]{display:none}
+.tip b{color:var(--main)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+}

@@ -1,0 +1,22 @@
+.gal-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.2rem}
+.gal-filter button{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:8px 16px;border-radius:99px;cursor:pointer;font:600 .88rem var(--font-lat)}
+html[lang="ar"] .gal-filter button{font-family:var(--font-ar)}
+.gal-filter button[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:transparent}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding-bottom:clamp(40px,6vw,80px)}
+.gal-item{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:.25s var(--ease)}
+.gal-item:hover{transform:translateY(-3px);border-color:var(--main)}
+.gal-item>button{display:block;width:100%;border:0;padding:0;background:#fff;cursor:zoom-in}
+.gal-img{display:grid;place-items:center;height:220px;padding:10px;overflow:hidden;background:#fff;box-sizing:border-box}
+.gal-img img{width:100%;height:100%;min-height:0;object-fit:contain}
+.gal-item figcaption{padding:12px 14px;font-size:.85rem;color:var(--muted)}.gal-item figcaption b{color:var(--text)}
+.lb{position:fixed;inset:0;z-index:400;background:rgba(3,10,26,.92);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:16px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-height:100%;min-width:0}
+.lb img{max-width:100%;max-height:74vh;background:#fff;border-radius:10px;object-fit:contain}
+.lb figcaption{color:#dce9f9;font-size:.9rem;text-align:center;max-width:820px}
+.lb-c{display:block;opacity:.7;margin-top:4px}
+.lb-x{position:absolute;top:12px;inset-inline-end:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:1.6rem;cursor:pointer}
+.lb-nav{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:1.8rem;cursor:pointer;line-height:1}
+.lb.rtl .lb-nav{transform:scaleX(-1)}
+.lb-nav:hover,.lb-x:hover{background:var(--main);color:#04213f}
+@media (max-width:600px){.lb{grid-template-columns:1fr;grid-template-rows:1fr auto}.lb-nav{position:absolute;bottom:14px}.lb-p{inset-inline-start:18px}.lb-n{inset-inline-end:18px}}
