@@ -65,3 +65,4 @@ html[dir="rtl"] .tm-btns .arr{display:inline-block;transform:scaleX(-1)}
   .tm-thumbs button{width:52px;height:52px}
 }
 @media (prefers-reduced-motion:reduce){.p-anim{animation:none!important}}
+.tm-first:empty{display:none}

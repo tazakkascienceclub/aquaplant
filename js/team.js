@@ -1,12 +1,12 @@
 /* Research team: "starting line-up" showcase. Transparent MP4 (colour top half + mask bottom half) composited in WebGL. */
 (function () {
   var MEMBERS = [
-    { key: 'zhafran', first: 'Muhammad Zhafran Attaya', last: 'Rozaq', ac: '#38bdf8', anim: 'e-rise' },
-    { key: 'mirza', first: 'Mirza', last: 'Ukail', ac: '#4ade80', anim: 'e-flip' },
-    { key: 'tito', first: 'Tito Armando', last: 'Fitradiyatma', ac: '#f472b6', anim: 'e-slide' },
-    { key: 'emran', first: 'Muhammad Emran Nuh', last: 'Muhaisin', ac: '#fbbf24', anim: 'e-wipe' },
-    { key: 'ahnaf', first: 'Ahnaf Naufal', last: 'Tsaqif', ac: '#a78bfa', anim: 'e-blink' },
-    { key: 'arung', first: 'Arung Rusyaidi Hanif', last: 'Askari', ac: '#2dd4bf', anim: 'e-drop' }
+    { key: 'zhafran', nick: 'Affan', role: 'proto', first: 'Muhammad Zhafran Attaya', last: 'Rozaq', ac: '#38bdf8', anim: 'e-rise' },
+    { key: 'mirza', nick: 'Mirza', role: 'writer', first: 'Mirza', last: 'Ukail', ac: '#4ade80', anim: 'e-flip' },
+    { key: 'tito', nick: 'Tito', role: 'proto', first: 'Tito Armando', last: 'Fitradiyatma', ac: '#f472b6', anim: 'e-slide' },
+    { key: 'emran', nick: 'Emran', role: 'design', first: 'Muhammad Emran Nuh', last: 'Muhaisin', ac: '#fbbf24', anim: 'e-wipe' },
+    { key: 'ahnaf', nick: 'Ahnaf', role: 'design', first: 'Ahnaf Naufal', last: 'Tsaqif', ac: '#a78bfa', anim: 'e-blink' },
+    { key: 'arung', nick: 'Rasyid', role: 'writer', first: 'Arung Rusyaidi Hanif', last: 'Askari', ac: '#2dd4bf', anim: 'e-drop' }
   ];
   var DUR = 6000;
   var STAGE_PHOTO = null;          // put the stage photo path here (e.g. 'assets/stage.jpg') when one is provided
@@ -152,12 +152,12 @@
         var m = MEMBERS[i];
         stageEl.style.setProperty('--ac', m.ac); stage.setAccent(m.ac);
         root.querySelector('#tmLabel').textContent = U('team.label');
-        root.querySelector('#tmFirst').textContent = m.first; root.querySelector('#tmLast').textContent = m.last;
+        root.querySelector('#tmFirst').textContent = ''; root.querySelector('#tmLast').textContent = m.nick;
         root.querySelector('#tmCount').textContent = (i + 1) + ' / ' + N;
         root.querySelector('#tmCard').style.setProperty('--ac', m.ac);
         root.querySelector('#tmCard').innerHTML = '<div class="tm-card-h"><span class="dot"></span><b>' + esc(m.first + ' ' + m.last) + '</b></div>' +
-          '<dl><div><dt>' + esc(U('team.role')) + '</dt><dd>' + esc(U('team.role.v')) + '</dd></div><div><dt>' + esc(U('team.inst')) + '</dt><dd>KMI Pondok Modern Tazakka</dd></div>' +
-          '<div><dt>' + esc(U('team.bio')) + '</dt><dd><span class="tag">' + esc(U('ph.mark')) + '</span> ' + esc(U('team.bio.v')) + '</dd></div></dl>';
+          '<dl><div><dt>' + esc(U('team.role')) + '</dt><dd>' + esc(U('role.' + m.role)) + '</dd></div><div><dt>' + esc(U('team.inst')) + '</dt><dd>KMI Pondok Modern Tazakka</dd></div>' +
+          '<div><dt>' + esc(U('team.bio')) + '</dt><dd>' + esc(U('hobby.' + m.key)) + '</dd></div></dl>';
         root.querySelectorAll('.tm-thumbs button').forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
         fitName(root.querySelector('#tmLast'));
       }
